@@ -1,0 +1,9 @@
+<!-- Per post: `keywords` as a meta tag, and `faq` (q/a pairs, also shown in the post) as schema.org FAQPage. -->
+{% if page.keywords %}
+<meta name="keywords" content="{{ page.keywords | escape }}">
+{% endif %}
+{% if page.faq %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for item in page.faq %}{"@type":"Question","name":{{ item.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ item.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+</script>
+{% endif %}
