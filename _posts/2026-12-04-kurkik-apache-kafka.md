@@ -136,6 +136,71 @@ In `channels`, each topic keeps its **schema**, partitions and settings:
           retention.ms: 604800000{% endraw %}
 ```
 
+And `operations` shows how those ACLs and groups **apply** to each topic: `send` is who writes, `receive` is who reads and with which group:
+
+```yaml
+{% raw %}operations:
+  receive_orders.created:
+    action: receive
+    channel:
+      $ref: "#/channels/orders.created"
+    bindings:
+      kafka:
+        bindingVersion: 0.5.0
+        groupId:
+          $schema: http://json-schema.org/draft-07/schema#
+          enum:
+          - analytics
+          - billing
+    x-kurkik:
+      kafka:
+        operation:
+          groupId:
+            $schema: http://json-schema.org/draft-07/schema#
+            enum:
+            - analytics
+            - billing
+          security:
+          - User:analytics
+          - User:billing
+          consumerConfiguration: {}
+          groupConfiguration: {}
+  receive_orders.paid:
+    action: receive
+    channel:
+      $ref: "#/channels/orders.paid"
+    bindings:
+      kafka:
+        bindingVersion: 0.5.0
+        groupId:
+          $schema: http://json-schema.org/draft-07/schema#
+          enum:
+          - billing
+    x-kurkik:
+      kafka:
+        operation:
+          groupId:
+            $schema: http://json-schema.org/draft-07/schema#
+            enum:
+            - billing
+          security:
+          - User:billing
+          consumerConfiguration: {}
+          groupConfiguration: {}
+  send_orders.created:
+    action: send
+    channel:
+      $ref: "#/channels/orders.created"
+    x-kurkik:
+      kafka:
+        operation:
+          security:
+          - User:orders-service
+          producerConfiguration: {}{% endraw %}
+```
+
+`security` lists who the ACLs let in. For `receive`, a principal needs to read the topic **and** one of the groups that reads it, because a consumer needs both. That is why `User:analytics` is missing from `orders.paid`: an ACL lets it read the topic, but only the `billing` group reads it, and analytics may not use that group
+
 The whole document is [at the end](#the-whole-document)
 
 ## Step 2: look for yourself

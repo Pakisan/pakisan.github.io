@@ -83,6 +83,8 @@ operations:
             deadLetterTargetArn: arn:aws:sqs:us-east-1:111111111111:orders-dlq{% endraw %}
 ```
 
+In `operations`, each `receive_from_…` lists who gets the messages of a topic and on what terms
+
 What is not in there: **access policies** and **message schemas**
 
 ## Step 2: look for yourself

@@ -72,6 +72,12 @@ channels:
       SqsManagedSseEnabled: true{% endraw %}
 ```
 
+The `operations` part of this export is empty:
+
+```yaml
+{% raw %}operations: {}{% endraw %}
+```
+
 What is not in there: access policies, the DLQ's *redrive allow* policy and message schemas
 
 ## Step 2: look for yourself

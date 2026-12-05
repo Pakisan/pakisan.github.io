@@ -183,6 +183,67 @@ In `channels`, each topic keeps its **schema** and policies:
         deduplication: true{% endraw %}
 ```
 
+And `operations` shows how permissions apply to each topic. `send` is who produces, `receive` is who consumes, with the subscriptions and the functions or sinks attached:
+
+```yaml
+{% raw %}operations:
+  receive_persistent-shop-orders-created:
+    action: receive
+    channel:
+      $ref: "#/channels/persistent-shop-orders-created"
+    x-kurkik:
+      pulsar:
+        operation:
+          groupId:
+            type: string
+            enum:
+            - audit
+            - billing
+            - enrich
+          security:
+          - audit
+          - billing
+          processors:
+          - type: function
+            name: shop/orders/enrich
+            server: standalone
+          consumerConfiguration: {}
+  send_persistent-shop-orders-enriched:
+    action: send
+    channel:
+      $ref: "#/channels/persistent-shop-orders-enriched"
+    x-kurkik:
+      pulsar:
+        operation:
+          security:
+          - checkout
+          processors:
+          - type: function
+            name: shop/orders/enrich
+            server: standalone
+          producerConfiguration: {}
+  receive_persistent-shop-orders-enriched:
+    action: receive
+    channel:
+      $ref: "#/channels/persistent-shop-orders-enriched"
+    x-kurkik:
+      pulsar:
+        operation:
+          groupId:
+            type: string
+            enum:
+            - audit-log
+          security:
+          - billing
+          processors:
+          - type: sink
+            name: shop/orders/audit-log
+            server: standalone
+          consumerConfiguration: {}{% endraw %}
+```
+
+So for `created` you see at once that the `audit` and `billing` roles may consume it, that it has the `audit`, `billing` and `enrich` subscriptions, and that the `enrich` function reads from it
+
 The whole document is [at the end](#the-whole-document)
 
 ## Step 3: look for yourself
