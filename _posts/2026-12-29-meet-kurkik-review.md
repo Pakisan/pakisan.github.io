@@ -231,5 +231,5 @@ Yes. `kurkikr diff` and `kurkikr inspect` run locally and in any CI. The pull re
 ## The series
 
 1. **Meet Kurkik Review (you are here)**
-2. [Kurkik Review for Spring](/posts/kurkik-review-faststream/)
+2. [Kurkik Review for Spring](/posts/kurkik-review-spring/)
 3. Kurkik Review for FastStream (TBA)
