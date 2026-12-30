@@ -7,7 +7,7 @@ categories: [Development, Tools]
 tags: [Kurkik, AsyncAPI, Spring Boot, FastStream, Code Review, GitHub Actions, MCP, AI Agents]
 keywords: "kurkik review, static analysis event-driven, asyncapi code review, api drift detection, kafka static analysis, spring kafka inspections, faststream inspections, github action kafka review, sarif code scanning, messaging topology from source code, mcp server kafka code, ai agent code review, jetbrains focus, kurkik"
 image:
-  path: /assets/assets/img/2026-12-30-meet-kurkik-review/cover.png
+  path: /assets/assets/img/2026-12-29-meet-kurkik-review/cover.png
   alt: "Kurkik card: Catch API drift before your consumers do"
 faq:
   - q: "Does my code leave my machine?"
@@ -231,5 +231,5 @@ Yes. `kurkikr diff` and `kurkikr inspect` run locally and in any CI. The pull re
 ## The series
 
 1. **Meet Kurkik Review (you are here)**
-2. Kurkik Review for Spring (TBA)
+2. [Kurkik Review for Spring](/posts/kurkik-review-faststream/)
 3. Kurkik Review for FastStream (TBA)
