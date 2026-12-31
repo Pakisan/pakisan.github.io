@@ -218,4 +218,4 @@ Yes. Names like `${topics.orders}` are resolved from your properties. A name tha
 
 1. [Meet Kurkik Review](/posts/meet-kurkik-review/)
 2. **Kurkik Review for Spring (you are here)**
-3. Kurkik Review for FastStream (TBA)
+3. [Kurkik Review for FastStream](/posts/kurkik-review-faststream)
